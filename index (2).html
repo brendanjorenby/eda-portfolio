@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brendan Jorenby — Electronics Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0e14;
+      color: #e4e6f0;
+      font-family: 'Libre Baskerville', serif;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid #1c1f2e;
+      padding: 2.5rem 3rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .name {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6b8af5;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e4e6f0;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .header-right {
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #3a3f5c;
+      line-height: 2;
+      letter-spacing: 0.05em;
+    }
+
+    .header-right a {
+      color: #6b8af5;
+      text-decoration: none;
+    }
+
+    .tag-row {
+      padding: 1rem 3rem;
+      border-bottom: 1px solid #1c1f2e;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid #1c1f2e;
+      color: #3a3f5c;
+    }
+
+    .tag.active {
+      border-color: #6b8af5;
+      color: #6b8af5;
+    }
+
+    main { padding: 2.5rem 3rem; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #3a3f5c;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #1c1f2e;
+    }
+
+    .projects { display: flex; flex-direction: column; gap: 1px; background: #1c1f2e; }
+
+    .project {
+      background: #0d0e14;
+      padding: 1.75rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      transition: background 0.15s;
+    }
+
+    .project:hover { background: #10111a; }
+
+    .project-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: #3a3f5c;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .project h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #bcc4f7;
+      margin-bottom: 8px;
+    }
+
+    .project p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #5c6494;
+      max-width: 600px;
+    }
+
+    .project-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tool-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      border: 1px solid #1c1f2e;
+      color: #6b8af5;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .file-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 4px 10px;
+      border: 1px solid #6b8af5;
+      color: #6b8af5;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: background 0.15s;
+    }
+
+    .file-link:hover {
+      background: #6b8af520;
+    }
+
+    .circuit-thumb {
+      width: 130px;
+      height: 75px;
+      border: 1px solid #1c1f2e;
+      flex-shrink: 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1px;
+      background: #1c1f2e;
+      margin-top: 2rem;
+    }
+
+    .skill-cell {
+      background: #0d0e14;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .skill-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: #3a3f5c;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .skill-name {
+      font-size: 0.9rem;
+      color: #bcc4f7;
+      font-weight: 700;
+    }
+
+    .skill-bar {
+      margin-top: 8px;
+      height: 2px;
+      background: #1c1f2e;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: #6b8af5;
+    }
+
+    .about-block {
+      padding: 2rem;
+      border: 1px solid #1c1f2e;
+      margin-top: 2rem;
+    }
+
+    .about-block p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #5c6494;
+    }
+
+    .about-block p + p { margin-top: 1rem; }
+    .about-block strong { color: #bcc4f7; font-weight: 700; }
+
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem 3rem;
+      border-top: 1px solid #1c1f2e;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: #1c1f2e;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 700px) {
+      header { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+      .header-right { text-align: left; }
+      main { padding: 1.5rem; }
+      .tag-row { padding: 1rem 1.5rem; }
+      .project { grid-template-columns: 1fr; }
+      .project-right { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+      .circuit-thumb { display: none; }
+      footer { flex-direction: column; gap: 4px; padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="name">Brendan Jorenby</div>
+    <h1>Electronics Design<br>&amp; Simulation</h1>
+  </div>
+  <div class="header-right">
+    <div>UC Berkeley — Haas School of Business</div>
+    <div>Business Administration &amp; Data Science</div>
+    <div style="margin-top:8px"><a href="https://www.linkedin.com/in/brendan-jorenby-1a1125348" target="_blank">linkedin.com/in/brendan-jorenby-1a1125348</a></div>
+  </div>
+</header>
+
+<div class="tag-row">
+  <span class="tag active">KiCAD</span>
+  <span class="tag active">LibrePCB</span>
+  <span class="tag active">Ngspice</span>
+  <span class="tag active">Qucs-S</span>
+  <span class="tag active">LTspice</span>
+  <span class="tag active">SPICE</span>
+  <span class="tag active">PCB Layout</span>
+  <span class="tag active">Circuit Simulation</span>
+  <span class="tag">Analog Design</span>
+</div>
+
+<main>
+
+  <div class="section-label">Selected projects</div>
+
+  <div class="projects">
+
+    <div class="project">
+      <div>
+        <div class="project-meta">01 — Ngspice / SPICE Netlist</div>
+        <h2>RC Low-Pass Filter — AC Frequency Analysis</h2>
+        <p>Designed and simulated a first-order RC low-pass filter with a -3dB cutoff frequency of approximately 1.59 kHz (R=10kΩ, C=10nF). Wrote a complete Ngspice netlist performing a decade AC sweep from 10Hz to 1MHz to characterize the filter's frequency response. Output includes a Bode plot of Vout(dB) vs frequency and an automated .measure command to extract the exact f3dB point. Demonstrates core analog filter theory and SPICE simulation workflow.</p>
+      </div>
+      <div class="project-right">
+        <span class="tool-badge">Ngspice</span>
+        <span class="tool-badge">AC Sweep</span>
+        <span class="tool-badge">Bode Plot</span>
+        <a class="file-link" href="projects/rc_lowpass_filter.cir">↓ .cir file</a>
+        <svg class="circuit-thumb" viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg">
+          <rect width="130" height="75" fill="#10111a"/>
+          <!-- VIN label -->
+          <text x="8" y="30" font-family="monospace" font-size="7" fill="#3a3f5c">Vin</text>
+          <!-- Wire in -->
+          <line x1="25" y1="27" x2="45" y2="27" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- Resistor box -->
+          <rect x="45" y="21" width="28" height="12" rx="1" fill="none" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="50" y="30" font-family="monospace" font-size="6" fill="#6b8af5">10k</text>
+          <!-- Wire mid -->
+          <line x1="73" y1="27" x2="93" y2="27" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- Node dot -->
+          <circle cx="93" cy="27" r="2.5" fill="#6b8af5"/>
+          <!-- Cap top plate -->
+          <line x1="88" y1="40" x2="98" y2="40" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- Cap bottom plate -->
+          <line x1="88" y1="46" x2="98" y2="46" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- Cap wire down -->
+          <line x1="93" y1="27" x2="93" y2="40" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="93" y1="46" x2="93" y2="58" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="100" y="45" font-family="monospace" font-size="6" fill="#6b8af5">10n</text>
+          <!-- GND -->
+          <line x1="87" y1="58" x2="99" y2="58" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="89" y1="61" x2="97" y2="61" stroke="#6b8af5" stroke-width="1"/>
+          <line x1="91" y1="64" x2="95" y2="64" stroke="#6b8af5" stroke-width="0.8"/>
+          <!-- Vout label -->
+          <line x1="93" y1="27" x2="118" y2="27" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="108" y="23" font-family="monospace" font-size="7" fill="#3a3f5c">Vout</text>
+          <!-- freq response curve hint -->
+          <path d="M 10 68 Q 40 66 60 60 Q 80 50 100 35 Q 110 28 120 10" fill="none" stroke="#6b8af530" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-meta">02 — Ngspice / LTspice Compatible</div>
+        <h2>Inverting Op-Amp Amplifier — Gain of -10</h2>
+        <p>Simulated a classic inverting amplifier configuration using a behavioral op-amp model with ±15V supply rails. Set Rin=10kΩ and Rf=100kΩ for a closed-loop gain of -10 V/V. Ran a transient simulation with a 1kHz, 1V sine input to verify output swing and confirm rail-clipping behavior at the boundaries. Includes gain-bandwidth product modeling at 10MHz. Circuit is compatible with both Ngspice and LTspice.</p>
+      </div>
+      <div class="project-right">
+        <span class="tool-badge">Ngspice</span>
+        <span class="tool-badge">LTspice</span>
+        <span class="tool-badge">Transient Sim</span>
+        <a class="file-link" href="projects/inverting_amplifier.cir">↓ .cir file</a>
+        <svg class="circuit-thumb" viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg">
+          <rect width="130" height="75" fill="#10111a"/>
+          <!-- Op-amp triangle -->
+          <polygon points="55,15 55,55 90,35" fill="none" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- Rin -->
+          <rect x="10" y="30" width="22" height="10" rx="1" fill="none" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="13" y="38" font-family="monospace" font-size="5" fill="#6b8af5">Rin</text>
+          <!-- wire to inv input -->
+          <line x1="32" y1="35" x2="55" y2="35" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- non-inv input wire -->
+          <line x1="45" y1="47" x2="55" y2="47" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- GND on non-inv -->
+          <line x1="41" y1="47" x2="49" y2="47" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="43" y1="50" x2="47" y2="50" stroke="#6b8af5" stroke-width="1"/>
+          <!-- Output -->
+          <line x1="90" y1="35" x2="115" y2="35" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- Feedback Rf -->
+          <line x1="72" y1="35" x2="72" y2="14" stroke="#6b8af5" stroke-width="1"/>
+          <rect x="57" y="8" width="22" height="10" rx="1" fill="none" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="60" y="16" font-family="monospace" font-size="5" fill="#6b8af5">Rf</text>
+          <line x1="41" y1="14" x2="57" y2="14" stroke="#6b8af5" stroke-width="1"/>
+          <line x1="41" y1="14" x2="41" y2="35" stroke="#6b8af5" stroke-width="1"/>
+          <!-- +/- labels -->
+          <text x="57" y="32" font-family="monospace" font-size="7" fill="#3a3f5c">−</text>
+          <text x="57" y="44" font-family="monospace" font-size="7" fill="#3a3f5c">+</text>
+          <!-- Vout label -->
+          <text x="105" y="31" font-family="monospace" font-size="7" fill="#3a3f5c">Vo</text>
+          <!-- Vin label -->
+          <text x="2" y="39" font-family="monospace" font-size="7" fill="#3a3f5c">Vi</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-meta">03 — KiCAD Schematic</div>
+        <h2>Arduino Sensor Shield — I2C Interface PCB</h2>
+        <p>Designed a KiCAD schematic for an Arduino Uno-compatible shield supporting I2C sensor integration. Placed 4.7kΩ pull-up resistors on SDA and SCL lines per I2C specification, added decoupling capacitors (100nF ceramic + 10µF electrolytic) on the 5V rail to suppress switching noise, and defined footprints for SMD 0402 passives. Schematic includes global power labels, pin assignments, and is structured for clean Gerber export to fabrication.</p>
+      </div>
+      <div class="project-right">
+        <span class="tool-badge">KiCAD</span>
+        <span class="tool-badge">I2C</span>
+        <span class="tool-badge">PCB Schematic</span>
+        <a class="file-link" href="projects/arduino_sensor_shield.kicad_sch">↓ .kicad_sch</a>
+        <svg class="circuit-thumb" viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg">
+          <rect width="130" height="75" fill="#10111a"/>
+          <!-- PCB outline -->
+          <rect x="8" y="8" width="114" height="59" rx="2" fill="none" stroke="#1c1f2e" stroke-width="1" stroke-dasharray="4,2"/>
+          <!-- Arduino header pins left -->
+          <rect x="12" y="15" width="8" height="45" rx="1" fill="#1c1f2e"/>
+          <circle cx="16" cy="22" r="2" fill="#6b8af5"/>
+          <circle cx="16" cy="30" r="2" fill="#6b8af5"/>
+          <circle cx="16" cy="38" r="2" fill="#6b8af5"/>
+          <circle cx="16" cy="46" r="2" fill="#6b8af5"/>
+          <circle cx="16" cy="54" r="2" fill="#6b8af5"/>
+          <!-- Arduino header pins right -->
+          <rect x="110" y="15" width="8" height="45" rx="1" fill="#1c1f2e"/>
+          <circle cx="114" cy="22" r="2" fill="#6b8af5"/>
+          <circle cx="114" cy="30" r="2" fill="#6b8af5"/>
+          <circle cx="114" cy="38" r="2" fill="#6b8af5"/>
+          <circle cx="114" cy="46" r="2" fill="#6b8af5"/>
+          <circle cx="114" cy="54" r="2" fill="#6b8af5"/>
+          <!-- I2C connector in center -->
+          <rect x="52" y="28" width="26" height="18" rx="2" fill="#1c1f2e" stroke="#6b8af5" stroke-width="1"/>
+          <text x="55" y="39" font-family="monospace" font-size="7" fill="#6b8af5">I2C</text>
+          <!-- Resistors -->
+          <rect x="34" y="20" width="14" height="7" rx="1" fill="none" stroke="#5c6494" stroke-width="1"/>
+          <text x="36" y="26" font-family="monospace" font-size="5" fill="#5c6494">4k7</text>
+          <rect x="82" y="20" width="14" height="7" rx="1" fill="none" stroke="#5c6494" stroke-width="1"/>
+          <text x="84" y="26" font-family="monospace" font-size="5" fill="#5c6494">4k7</text>
+          <!-- Caps -->
+          <rect x="40" y="54" width="8" height="5" rx="0" fill="none" stroke="#5c6494" stroke-width="1"/>
+          <rect x="82" y="54" width="8" height="5" rx="0" fill="none" stroke="#5c6494" stroke-width="1"/>
+          <!-- SDA SCL labels -->
+          <text x="35" y="18" font-family="monospace" font-size="5" fill="#3a3f5c">SDA</text>
+          <text x="83" y="18" font-family="monospace" font-size="5" fill="#3a3f5c">SCL</text>
+          <!-- VCC line -->
+          <line x1="24" y1="14" x2="106" y2="14" stroke="#6b8af530" stroke-width="1"/>
+          <text x="56" y="13" font-family="monospace" font-size="5" fill="#3a3f5c">VCC</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-meta">04 — Qucs-S Schematic</div>
+        <h2>LDO Voltage Regulator — 5V to 3.3V</h2>
+        <p>Modeled a low-dropout voltage regulator converting a 5V input to a regulated 3.3V output in Qucs-S. Included input bulk capacitance (10µF) and output filter capacitance (22µF) to characterize ripple suppression, and placed a 100Ω load resistor representing a 33mA draw typical of a microcontroller. Ran both DC operating point and transient simulations to validate steady-state output and observe startup behavior. Schematic is structured with proper ground nodes and display diagrams for Vout/Vin overlay.</p>
+      </div>
+      <div class="project-right">
+        <span class="tool-badge">Qucs-S</span>
+        <span class="tool-badge">LDO</span>
+        <span class="tool-badge">DC + Transient</span>
+        <a class="file-link" href="projects/ldo_voltage_regulator.sch">↓ .sch file</a>
+        <svg class="circuit-thumb" viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg">
+          <rect width="130" height="75" fill="#10111a"/>
+          <!-- Vin source -->
+          <circle cx="18" cy="38" r="10" fill="none" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="14" y="36" font-family="monospace" font-size="6" fill="#6b8af5">5V</text>
+          <text x="13" y="42" font-family="monospace" font-size="5" fill="#3a3f5c">DC</text>
+          <!-- wire in -->
+          <line x1="28" y1="28" x2="45" y2="28" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- C1 input cap -->
+          <line x1="35" y1="28" x2="35" y2="36" stroke="#6b8af5" stroke-width="1"/>
+          <line x1="30" y1="36" x2="40" y2="36" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="30" y1="39" x2="40" y2="39" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="35" y1="39" x2="35" y2="58" stroke="#6b8af5" stroke-width="1"/>
+          <text x="42" y="39" font-family="monospace" font-size="5" fill="#3a3f5c">10u</text>
+          <!-- LDO box -->
+          <rect x="45" y="20" width="35" height="20" rx="2" fill="#1c1f2e" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="48" y="32" font-family="monospace" font-size="7" fill="#6b8af5">LDO</text>
+          <text x="48" y="38" font-family="monospace" font-size="5" fill="#3a3f5c">3.3V</text>
+          <!-- wire out -->
+          <line x1="80" y1="28" x2="95" y2="28" stroke="#6b8af5" stroke-width="1.5"/>
+          <!-- C2 output cap -->
+          <line x1="88" y1="28" x2="88" y2="36" stroke="#6b8af5" stroke-width="1"/>
+          <line x1="83" y1="36" x2="93" y2="36" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="83" y1="39" x2="93" y2="39" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="88" y1="39" x2="88" y2="58" stroke="#6b8af5" stroke-width="1"/>
+          <text x="95" y="39" font-family="monospace" font-size="5" fill="#3a3f5c">22u</text>
+          <!-- Load resistor -->
+          <rect x="103" y="20" width="10" height="22" rx="1" fill="none" stroke="#6b8af5" stroke-width="1.5"/>
+          <text x="104" y="33" font-family="monospace" font-size="5" fill="#6b8af5">100</text>
+          <line x1="108" y1="20" x2="108" y2="10" stroke="#6b8af5" stroke-width="1"/>
+          <line x1="95" y1="28" x2="108" y2="28" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="108" y1="42" x2="108" y2="58" stroke="#6b8af5" stroke-width="1"/>
+          <!-- GND bus -->
+          <line x1="18" y1="48" x2="108" y2="58" stroke="#6b8af530" stroke-width="1"/>
+          <line x1="55" y1="58" x2="75" y2="58" stroke="#6b8af5" stroke-width="1.5"/>
+          <line x1="58" y1="61" x2="72" y2="61" stroke="#6b8af5" stroke-width="1"/>
+          <line x1="61" y1="64" x2="69" y2="64" stroke="#6b8af5" stroke-width="0.8"/>
+          <!-- Vout label -->
+          <text x="96" y="15" font-family="monospace" font-size="6" fill="#3a3f5c">3.3V</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label" style="margin-top:2.5rem">Technical skills</div>
+
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <div class="skill-label">PCB Design</div>
+      <div class="skill-name">KiCAD</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-label">PCB Design</div>
+      <div class="skill-name">LibrePCB</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:62%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-label">Simulation</div>
+      <div class="skill-name">Ngspice</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-label">Simulation</div>
+      <div class="skill-name">Qucs-S</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-label">Simulation</div>
+      <div class="skill-name">LTspice</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-label">Language</div>
+      <div class="skill-name">SPICE Netlist</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:2.5rem">About</div>
+
+  <div class="about-block">
+    <p>I'm a Business Administration and Data Science student at <strong>UC Berkeley's Haas School of Business</strong>, combining analytical training with hands-on electronics design and simulation work. My EDA projects span analog circuit design, PCB schematic capture, and SPICE-based simulation — with a focus on producing clean, well-documented artifacts that can be validated and built upon.</p>
+    <p>Professionally, I've applied structured problem solving and data analysis in roles at <strong>Capital One</strong> (Corporate Strategy), <strong>Epson America</strong>, and <strong>Northrop Grumman</strong> — backgrounds that inform a rigorous, detail-oriented approach to circuit design and documentation. I work across KiCAD, LibrePCB, Ngspice, and Qucs-S for schematic capture, simulation, and layout workflows.</p>
+  </div>
+
+</main>
+
+<footer>
+  <span>Brendan Jorenby — Electronics Design Portfolio</span>
+  <span>Berkeley, CA</span>
+</footer>
+
+</body>
+</html>

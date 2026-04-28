@@ -1,0 +1,32 @@
+* RC Low-Pass Filter — Ngspice Simulation
+* Brendan Jorenby
+* Cutoff frequency: ~1.59 kHz (R=10k, C=10nF)
+* AC frequency sweep to characterize filter response
+
+.title RC Low-Pass Filter AC Analysis
+
+* --- Circuit Netlist ---
+* Vin: AC voltage source at node 'in', referenced to GND
+Vin in 0 AC 1
+
+* R1: 10kOhm resistor between 'in' and 'out'
+R1 in out 10k
+
+* C1: 10nF capacitor between 'out' and GND
+C1 out 0 10n
+
+* --- Simulation Commands ---
+* AC sweep: decade scale, 100 points/decade, 10Hz to 1MHz
+.ac dec 100 10 1Meg
+
+* Output: print magnitude of Vout in dB
+.measure AC f3db WHEN vdb(out)=-3
+
+* --- Control Block ---
+.control
+run
+plot vdb(out) vs frequency
+print vdb(out)
+.endc
+
+.end

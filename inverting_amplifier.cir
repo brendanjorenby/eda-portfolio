@@ -1,0 +1,39 @@
+* Inverting Op-Amp Amplifier — LTspice / Ngspice Compatible
+* Brendan Jorenby
+* Gain = -Rf/Rin = -100k/10k = -10 V/V
+* Uses ideal op-amp behavioral model
+
+.title Inverting Amplifier — Gain = -10
+
+* --- Power Supply ---
+Vcc vcc 0 DC 15
+Vee vee 0 DC -15
+
+* --- Input Signal ---
+Vin in 0 SIN(0 1 1k)
+
+* --- Resistors ---
+Rin in inv_in 10k
+Rf  inv_in out 100k
+
+* --- Op-Amp (behavioral ideal model) ---
+* Inputs: inv_in (inverting), noninv (non-inverting=GND)
+* Output: out
+* Rails: vcc, vee
+Eamp out 0 LAPLACE {V(0,inv_in)} {1e6/(1+s/6.28e6)}
+
+* Clamp output to supply rails
+Aclamp clamp vcc vee out out opamp
+.model opamp OTA(level=1 Avol=1Meg GBW=10Meg Slew=10Meg)
+
+* --- Simulation ---
+.tran 1u 5m
+
+.control
+run
+plot V(in) V(out)
+meas tran vout_max MAX V(out)
+meas tran vout_min MIN V(out)
+.endc
+
+.end
